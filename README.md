@@ -97,7 +97,3 @@ The private `.env` file supports:
 ## Test evidence
 
 `INTEGRATION_TEST_LOG.csv` records the 12 executed scenarios, UTC timestamps, observed HTTP status, measured latency, and response. The local receiver recorded exactly three successful notification receipts in the test run; failed, pending, duplicate, invalid, and upstream-failure scenarios did not create additional receipts.
-
-## Security / Git
-
-`.env`, persistent dedupe state, receiver receipts, Python cache files, and logs are excluded by `.gitignore`. Commit `.env.example`, never `.env`.
