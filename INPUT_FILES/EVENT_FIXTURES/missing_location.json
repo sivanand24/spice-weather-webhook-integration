@@ -3,6 +3,9 @@
   "event_type": "transaction.logged",
   "transaction": {
     "transaction_id": "TXN-202611-001",
+    "order_id": "ORDER-0001",
+    "amount": 849,
+    "currency": "INR",
     "status": "success"
   },
   "occurred_at": "2026-11-29T12:00:00+05:30"

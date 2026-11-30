@@ -1,4 +1,4 @@
-Transaction–Weather Webhook Integration
+Spice Software Studio India — Transaction–Weather Webhook Integration
 
 Implementation: Completed Python standard-library middleware in
 INPUT_FILES/MIDDLEWARE_STARTER/middleware.py.
@@ -17,3 +17,8 @@ weather service uses the fixed local weather scenarios supplied with the task.
 
 GitHub repository URL: https://github.com/sivanand24/spice-weather-webhook-integration.git
 
+Submission reminder: Upload/share the final evidence folder separately if the
+reviewer requires the Google Drive Viewer folder listed in SUBMISSION_CHECKLIST.txt.
+Do not upload or commit the private .env file.
+
+TC08 correction: The missing_location.json fixture was corrected to include all required transaction fields except location. TC08 was rerun against the local middleware and reference services on 2026-11-30; observed HTTP 400 response: {"error":"transaction.location must be an object"}. No receiver notification was created.
