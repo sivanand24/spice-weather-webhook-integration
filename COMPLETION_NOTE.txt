@@ -1,0 +1,22 @@
+Spice Software Studio India — Transaction–Weather Webhook Integration
+
+Implementation: Completed Python standard-library middleware in
+INPUT_FILES/MIDDLEWARE_STARTER/middleware.py.
+
+Local verification: The middleware, weather reference service, and receiver
+health endpoints returned HTTP 200. The 12 scenarios in INTEGRATION_TEST_LOG.csv
+were executed against the local reference services and all 12 passed. The
+receiver recorded three successful notification receipts. The remaining nine
+scenarios did not create additional notifications.
+
+Test evidence timestamp: 2026-11-29 18:51 UTC (2026-11-30 00:21 IST).
+The test log contains per-case timestamps and measured latency.
+
+No production notification delivery or live weather API use is claimed. The
+weather service uses the fixed local weather scenarios supplied with the task.
+
+GitHub repository URL: TO_BE_ADDED_AFTER_CREATING_THE_REPOSITORY
+
+Submission reminder: Upload/share the final evidence folder separately if the
+reviewer requires the Google Drive Viewer folder listed in SUBMISSION_CHECKLIST.txt.
+Do not upload or commit the private .env file.

@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+*.log
+processed_events.json
+receiver_receipts.jsonl

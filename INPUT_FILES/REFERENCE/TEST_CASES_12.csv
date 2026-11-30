@@ -1,0 +1,13 @@
+Test_ID,Scenario,Input,Expected_HTTP,Expected_Outcome
+TC01,Successful Delhi transaction,event_01.json,202,Exactly one receiver receipt
+TC02,Successful Mumbai transaction,event_02.json,202,Correct city weather
+TC03,Successful Bengaluru transaction,event_03.json,202,Correct weather metadata
+TC04,Unsuccessful failed transaction,event_05.json,200,No notification
+TC05,Pending transaction,event_10.json,200,No notification
+TC06,Repeat successful event ID,event_01.json twice,200 on repeat,Only one receipt
+TC07,Malformed JSON,invalid_json.txt,400,No receiver delivery
+TC08,Missing location,missing_location.json,400,No receiver delivery
+TC09,Unknown transaction ID,modify event_04 ID,409,No receiver delivery
+TC10,Weather unauthorized,invalid WEATHER_API_KEY,502 or 503,"No receiver delivery, actionable error"
+TC11,Weather timeout,weather simulate=timeout,504,"Bounded duration, no receiver delivery"
+TC12,Notification receiver rejects credential,invalid RECEIVER_TOKEN,502 or 503,No successful event acknowledgement

@@ -1,0 +1,56 @@
+[
+  {
+    "city": "Delhi",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "temperature_c": 31,
+    "condition_code": "clear",
+    "description": "Clear sky",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  },
+  {
+    "city": "Mumbai",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "temperature_c": 28,
+    "condition_code": "cloudy",
+    "description": "Cloudy",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  },
+  {
+    "city": "Bengaluru",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "temperature_c": 24,
+    "condition_code": "rain",
+    "description": "Light rain",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  },
+  {
+    "city": "Chennai",
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "temperature_c": 30,
+    "condition_code": "humid",
+    "description": "Humid",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  },
+  {
+    "city": "Hyderabad",
+    "latitude": 17.385,
+    "longitude": 78.4867,
+    "temperature_c": 27,
+    "condition_code": "clear",
+    "description": "Clear sky",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  },
+  {
+    "city": "Pune",
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "temperature_c": 25,
+    "condition_code": "cloudy",
+    "description": "Partly cloudy",
+    "observed_at": "2026-11-29T10:00:00+05:30"
+  }
+]

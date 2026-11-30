@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-spice-004",
+  "event_type": "transaction.logged",
+  "transaction": {
+    "transaction_id": "TXN-202611-004",
+    "order_id": "ORDER-0004",
+    "amount": 1599,
+    "currency": "INR",
+    "status": "success",
+    "location": {
+      "city": "Chennai",
+      "latitude": 13.0827,
+      "longitude": 80.2707
+    }
+  },
+  "occurred_at": "2026-11-29T12:16:00+05:30"
+}

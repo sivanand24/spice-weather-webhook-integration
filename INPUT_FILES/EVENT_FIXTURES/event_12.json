@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-spice-012",
+  "event_type": "transaction.logged",
+  "transaction": {
+    "transaction_id": "TXN-202611-012",
+    "order_id": "ORDER-0012",
+    "amount": 1099,
+    "currency": "INR",
+    "status": "success",
+    "location": {
+      "city": "Pune",
+      "latitude": 18.5204,
+      "longitude": 73.8567
+    }
+  },
+  "occurred_at": "2026-11-29T11:48:00+05:30"
+}

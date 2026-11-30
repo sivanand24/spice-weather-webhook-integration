@@ -1,0 +1,13 @@
+Test_ID,Scenario,Timestamp_UTC,HTTP_Status,Latency_ms,Result,Observed_Response
+TC01,Successful Delhi transaction (event_01.json),2026-11-29T18:51:56+00:00,202,14.6,PASS,"{""ok"":true,""status"":""delivered"",""event_id"":""evt-spice-001"",""receipt_id"":""evt-spice-001""}"
+TC02,Successful Mumbai transaction (event_02.json),2026-11-29T18:51:56+00:00,202,2.8,PASS,"{""ok"":true,""status"":""delivered"",""event_id"":""evt-spice-002"",""receipt_id"":""evt-spice-002""}"
+TC03,Successful Bengaluru transaction (event_03.json),2026-11-29T18:51:56+00:00,202,2.1,PASS,"{""ok"":true,""status"":""delivered"",""event_id"":""evt-spice-003"",""receipt_id"":""evt-spice-003""}"
+TC04,Unsuccessful failed transaction (event_05.json),2026-11-29T18:51:56+00:00,200,0.7,PASS,"{""ok"":true,""status"":""ignored"",""reason"":""transaction_not_successful"",""event_id"":""evt-spice-005""}"
+TC05,Pending transaction (event_10.json),2026-11-29T18:51:56+00:00,200,0.8,PASS,"{""ok"":true,""status"":""ignored"",""reason"":""transaction_not_successful"",""event_id"":""evt-spice-010""}"
+TC06,Repeat successful event ID (event_01.json),2026-11-29T18:51:56+00:00,200,0.6,PASS,"{""ok"":true,""status"":""duplicate"",""event_id"":""evt-spice-001""}"
+TC07,Malformed JSON (invalid_json.txt),2026-11-29T18:51:56+00:00,400,0.5,PASS,"{""error"":""invalid_json""}"
+TC08,Missing location (missing_location.json),2026-11-29T18:51:56+00:00,400,0.7,PASS,"{""error"":""transaction.order_id is required""}"
+TC09,Unknown transaction ID (modified event_04),2026-11-29T18:51:56+00:00,409,0.8,PASS,"{""error"":""transaction_reference_conflict""}"
+TC10,Weather unauthorized (wrong WEATHER_API_KEY),2026-11-29T18:51:57+00:00,502,19.0,PASS,"{""error"":""weather_authentication_failed""}"
+TC11,Weather timeout (simulate=timeout),2026-11-29T18:51:57+00:00,504,1212.5,PASS,"{""error"":""weather_timeout""}"
+TC12,Receiver rejects credential (wrong RECEIVER_TOKEN),2026-11-29T18:51:59+00:00,502,13.5,PASS,"{""error"":""receiver_authentication_failed""}"

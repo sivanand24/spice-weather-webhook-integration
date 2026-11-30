@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-spice-010",
+  "event_type": "transaction.logged",
+  "transaction": {
+    "transaction_id": "TXN-202611-010",
+    "order_id": "ORDER-0010",
+    "amount": 599,
+    "currency": "INR",
+    "status": "pending",
+    "location": {
+      "city": "Chennai",
+      "latitude": 13.0827,
+      "longitude": 80.2707
+    }
+  },
+  "occurred_at": "2026-11-29T09:40:00+05:30"
+}

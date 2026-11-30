@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-missing-location",
+  "event_type": "transaction.logged",
+  "transaction": {
+    "transaction_id": "TXN-202611-001",
+    "status": "success"
+  },
+  "occurred_at": "2026-11-29T12:00:00+05:30"
+}

@@ -1,0 +1,3 @@
+# Python middleware starter
+
+Run local services first, then `python INPUT_FILES/MIDDLEWARE_STARTER/middleware.py` from the project root. `GET http://127.0.0.1:8765/health` returns 200. `POST /events` returns 501 until the assigned integration is implemented. Set WEATHER_API_KEY, WEATHER_API_URL, NOTIFICATION_URL, RECEIVER_TOKEN via shell environment or load a private `.env` file in your implementation; never commit `.env`. Consult API_CONTRACT.md. Standard library `urllib.request` is sufficient; third-party packages are optional. Use input fixtures and Postman tests to verify behavior; record actual observations only.

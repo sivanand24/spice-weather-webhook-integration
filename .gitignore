@@ -1,0 +1,13 @@
+# Private configuration
+.env
+INPUT_FILES/MIDDLEWARE_STARTER/.env
+
+# Runtime state and local receipts
+INPUT_FILES/MIDDLEWARE_STARTER/processed_events.json
+INPUT_FILES/MIDDLEWARE_STARTER/processed_events.tmp
+INPUT_FILES/LOCAL_SERVICES/receiver_receipts.jsonl
+
+# Python / logs
+__pycache__/
+*.py[cod]
+*.log

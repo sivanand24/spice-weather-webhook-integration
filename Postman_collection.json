@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Spice Transaction Weather Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "middleware_url",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "weather_url",
+      "value": "http://127.0.0.1:8766"
+    },
+    {
+      "key": "receiver_url",
+      "value": "http://127.0.0.1:8767"
+    },
+    {
+      "key": "weather_key",
+      "value": "local-weather-key"
+    },
+    {
+      "key": "receiver_token",
+      "value": "local-receiver-token"
+    }
+  ],
+  "item": [
+    {
+      "name": "Middleware health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{middleware_url}}/health",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Send event 01",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-spice-001\",\n  \"event_type\": \"transaction.logged\",\n  \"transaction\": {\n    \"transaction_id\": \"TXN-202611-001\",\n    \"order_id\": \"ORDER-0001\",\n    \"amount\": 849,\n    \"currency\": \"INR\",\n    \"status\": \"success\",\n    \"location\": {\n      \"city\": \"Delhi\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.209\n    }\n  },\n  \"occurred_at\": \"2026-11-29T09:04:00+05:30\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Weather lookup",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{weather_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{weather_url}}/weather?latitude=28.6139&longitude=77.209",
+          "host": [
+            "{{weather_url}}"
+          ],
+          "path": [
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "28.6139"
+            },
+            {
+              "key": "longitude",
+              "value": "77.209"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Failed status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-spice-005\",\n  \"event_type\": \"transaction.logged\",\n  \"transaction\": {\n    \"transaction_id\": \"TXN-202611-005\",\n    \"order_id\": \"ORDER-0005\",\n    \"amount\": 599,\n    \"currency\": \"INR\",\n    \"status\": \"failed\",\n    \"location\": {\n      \"city\": \"Hyderabad\",\n      \"latitude\": 17.385,\n      \"longitude\": 78.4867\n    }\n  },\n  \"occurred_at\": \"2026-11-29T13:20:00+05:30\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Pending status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-spice-010\",\n  \"event_type\": \"transaction.logged\",\n  \"transaction\": {\n    \"transaction_id\": \"TXN-202611-010\",\n    \"order_id\": \"ORDER-0010\",\n    \"amount\": 599,\n    \"currency\": \"INR\",\n    \"status\": \"pending\",\n    \"location\": {\n      \"city\": \"Chennai\",\n      \"latitude\": 13.0827,\n      \"longitude\": 80.2707\n    }\n  },\n  \"occurred_at\": \"2026-11-29T09:40:00+05:30\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Missing location",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt-missing-location\",\n  \"event_type\": \"transaction.logged\",\n  \"transaction\": {\n    \"transaction_id\": \"TXN-202611-001\",\n    \"status\": \"success\"\n  },\n  \"occurred_at\": \"2026-11-29T12:00:00+05:30\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Malformed event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_url}}/events",
+          "host": [
+            "{{middleware_url}}"
+          ],
+          "path": [
+            "events"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\":\"evt-broken\", \"transaction\": "
+        }
+      }
+    }
+  ]
+}
