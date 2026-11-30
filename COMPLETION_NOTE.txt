@@ -1,4 +1,4 @@
-Spice Software Studio India — Transaction–Weather Webhook Integration
+Transaction–Weather Webhook Integration
 
 Implementation: Completed Python standard-library middleware in
 INPUT_FILES/MIDDLEWARE_STARTER/middleware.py.
@@ -15,8 +15,5 @@ The test log contains per-case timestamps and measured latency.
 No production notification delivery or live weather API use is claimed. The
 weather service uses the fixed local weather scenarios supplied with the task.
 
-GitHub repository URL: TO_BE_ADDED_AFTER_CREATING_THE_REPOSITORY
+GitHub repository URL: https://github.com/sivanand24/spice-weather-webhook-integration.git
 
-Submission reminder: Upload/share the final evidence folder separately if the
-reviewer requires the Google Drive Viewer folder listed in SUBMISSION_CHECKLIST.txt.
-Do not upload or commit the private .env file.
